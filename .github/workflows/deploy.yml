@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,18 +27,11 @@ jobs:
         with:
           node-version: 18
 
-      - name: Install Obfuscator
-        run: npm install -g javascript-obfuscator
-
       - name: Prepare build directory
         run: |
           mkdir -p dist
           cp -r . dist/
           rm -rf dist/.git dist/.github
-
-      - name: Cook the Digital Soup (Obfuscate JS)
-        run: |
-          find dist -name "*.js" -exec javascript-obfuscator {} --output {} --compact true --control-flow-flattening true --numbers-to-expressions true --simplify true --string-array true --string-array-threshold 1 \;
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
